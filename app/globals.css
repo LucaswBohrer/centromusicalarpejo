@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Paleta — método @jorgedaweb (proporção áurea), cor principal da marca:
+  navy #1A1B39 → H 238,1° · S 54,4% · V 22,4%
+  · claro    S 61,8% · V 81%        → #4F53CF (azul vivo da marca — energia)
+  · escuro   V × 0,382 = 8,5%       → #0A0A16 (fundo profundo)
+  · destaque H −137,5° · V 95%      → verde-lima — DESVIO DOCUMENTADO:
+    destruiria a identidade navy/dourado; não usado.
+  Destaque v2 = dourado real do logo #C19D5B aceso como luz de palco
+  (mesmo matiz, V 95% → âmbar #F5B93F) + azul vivo #4F53CF + coral pontual.
+  Fundo claro quente (creme) no lugar do branco frio da v1 "a pauta".
+*/
+@theme {
+  --color-noite: #0d0d20;
+  --color-navy: #1a1b39;
+  --color-navy-2: #23244a;
+  --color-creme: #fbf3e4;
+  --color-papel: #fffdf8;
+  --color-azul: #4f53cf;
+  --color-azul-claro: #8b8ff0;
+  --color-ambar: #f5b93f;
+  --color-ouro: #c19d5b;
+  --color-coral: #ff6b4a;
+  --color-linha: #e7dcc6;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-acento: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-creme);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection { background: var(--color-ambar); color: var(--color-navy); }
+
+/* luz de palco: brilhos radiais suaves sobre o navy */
+.luz-palco {
+  background:
+    radial-gradient(58rem 30rem at 82% -10%, rgba(245, 185, 63, 0.22), transparent 62%),
+    radial-gradient(46rem 28rem at 8% 108%, rgba(79, 83, 207, 0.34), transparent 62%),
+    linear-gradient(168deg, #1d1e42 0%, var(--color-navy) 46%, var(--color-noite) 100%);
+}
+.luz-palco-2 {
+  background:
+    radial-gradient(50rem 26rem at 12% -12%, rgba(79, 83, 207, 0.36), transparent 62%),
+    radial-gradient(42rem 24rem at 92% 112%, rgba(255, 107, 74, 0.16), transparent 62%),
+    linear-gradient(195deg, #1d1e42 0%, var(--color-navy) 52%, var(--color-noite) 100%);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-trilho { animation: marquee 30s linear infinite; will-change: transform; }
+.marquee:hover .marquee-trilho { animation-play-state: paused; }
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+}
+.pulso { animation: pulso 1.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
