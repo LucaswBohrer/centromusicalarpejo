@@ -3,16 +3,17 @@ import { Archivo, Bricolage_Grotesque, Fraunces } from "next/font/google";
 import Watermark from "@/components/Watermark";
 import "./globals.css";
 
+// Fontes variáveis sem lista de weights: declarar weights/style específicos
+// quebra o build do Turbopack na Vercel (next/font/google queries). A faixa
+// variável completa cobre os pesos usados no CSS, sem mudar o visual.
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
-  weight: ["500", "600", "700", "800"],
 });
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   style: ["italic"],
-  weight: ["500", "600"],
 });
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
